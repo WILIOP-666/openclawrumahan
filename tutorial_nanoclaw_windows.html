@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Setup Nanoclaw dengan OpenRouter API (Qwen 3.6 Plus)</title>
+    <style>
+        :root {
+            --bg-color: #f9fafb;
+            --text-color: #1f2937;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --accent-color: #3b82f6;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            color: #111827;
+            margin-top: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3rem;
+        }
+
+        h3 {
+            color: #374151;
+            margin-top: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .step {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 1rem 0;
+        }
+
+        code {
+            background-color: #e5e7eb;
+            color: #ef4444;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .note {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tutorial Setup Nanoclaw di Windows (OpenRouter & Qwen)</h1>
+
+    <p>Selamat datang! Tutorial ini akan memandu Anda langkah demi langkah untuk menginstal dan menjalankan <strong>Nanoclaw</strong> di sistem operasi Windows. Kita akan mengonfigurasinya agar menggunakan API dari <strong>OpenRouter</strong> dan model <strong>Qwen (qwen/qwen3.6-plus:free)</strong>.</p>
+
+    <div class="step">
+        <h2>Langkah 1: Persiapan Prasyarat di Windows</h2>
+        <p>Sebelum memulai, pastikan sistem Windows Anda telah memiliki dua aplikasi wajib ini:</p>
+
+        <h3>1. Instal Node.js (Versi 20+)</h3>
+        <ul>
+            <li>Kunjungi situs resmi Node.js: <a href="https://nodejs.org/" target="_blank">nodejs.org</a>.</li>
+            <li>Unduh dan instal versi <strong>LTS (Long Term Support)</strong>.</li>
+            <li>Saat proses instalasi, biarkan pengaturan secara default (Next terus hingga selesai).</li>
+        </ul>
+
+        <h3>2. Instal Docker Desktop (dengan WSL 2)</h3>
+        <ul>
+            <li>Nanoclaw menggunakan container, sehingga membutuhkan Docker.</li>
+            <li>Unduh Docker Desktop untuk Windows dari <a href="https://www.docker.com/products/docker-desktop/" target="_blank">situs resminya</a>.</li>
+            <li>Jalankan installer. Saat diminta, pastikan opsi <strong>"Use WSL 2 instead of Hyper-V"</strong> tercentang (biasanya disarankan secara default).</li>
+            <li>Selesaikan instalasi dan <strong>Restart</strong> komputer Anda jika diminta.</li>
+            <li>Setelah restart, buka aplikasi Docker Desktop dan pastikan status mesin Docker berjalan (ikon hijau di pojok kiri bawah).</li>
+        </ul>
+
+        <div class="note">
+            <strong>Catatan:</strong> Jika Anda diminta untuk menginstal WSL 2 (Windows Subsystem for Linux), ikuti panduan yang diberikan oleh Docker atau jalankan perintah <code>wsl --install</code> di Command Prompt / PowerShell (Run as Administrator).
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>Langkah 2: Mengunduh (Clone) Repository Nanoclaw</h2>
+        <p>Sekarang, buka <strong>Command Prompt</strong> atau <strong>PowerShell</strong>, navigasikan ke folder tempat Anda ingin menyimpan proyek ini, lalu jalankan perintah berikut:</p>
+
+        <pre><code>git clone https://github.com/qwibitai/nanoclaw.git
+cd nanoclaw</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>Langkah 3: Konfigurasi API OpenRouter (File .env)</h2>
+        <p>Nanoclaw secara default menggunakan API Anthropic. Namun, kita dapat menimpanya untuk menggunakan OpenRouter.</p>
+
+        <p>Di dalam folder <code>nanoclaw</code>, buat sebuah file baru bernama <code>.env</code> (titik env).</p>
+        <p>Anda bisa membuatnya melalui text editor seperti VS Code, Notepad, atau dengan menjalankan perintah ini di PowerShell:</p>
+
+        <pre><code>New-Item .env -ItemType File</code></pre>
+
+        <p>Buka file <code>.env</code> tersebut dan masukkan baris berikut:</p>
+
+        <pre><code>ANTHROPIC_BASE_URL=https://openrouter.ai/api/v1
+ANTHROPIC_AUTH_TOKEN=masukkan_api_key_openrouter_anda_di_sini
+CLAUDE_MODEL=qwen/qwen3.6-plus:free</code></pre>
+
+        <div class="note">
+            <strong>Penting:</strong>
+            <ul>
+                <li>Ganti teks <code>masukkan_api_key_openrouter_anda_di_sini</code> dengan API Key OpenRouter asli Anda.</li>
+                <li>Variabel <code>CLAUDE_MODEL</code> mungkin diperlukan tergantung bagaimana implementasi model di versi Nanoclaw Anda, agar ia menggunakan model Qwen, bukan model default Claude.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>Langkah 4: Menjalankan Setup & Menggunakan Nanoclaw</h2>
+        <p>Nanoclaw sangat bergantung pada <strong>Claude Code</strong> sebagai alat pengatur dan modifikasi otomatis.</p>
+
+        <h3>1. Jalankan Claude Code</h3>
+        <p>Pastikan Anda masih berada di direktori <code>nanoclaw</code>, kemudian jalankan:</p>
+
+        <pre><code>claude</code></pre>
+
+        <p><em>(Jika Anda belum menginstal Claude Code, ikuti petunjuk di <a href="https://claude.com/product/claude-code" target="_blank">claude.com/product/claude-code</a> atau tekan persetujuan instalasi dari npm jika muncul)</em>.</p>
+
+        <h3>2. Memulai Setup</h3>
+        <p>Saat Anda sudah berada di dalam prompt interaktif Claude Code, ketikkan perintah berikut:</p>
+
+        <pre><code>/setup</code></pre>
+
+        <p>Claude Code akan mengambil alih. Ia akan secara otomatis menginstal dependensi (Node.js/npm), menyiapkan otentikasi, mengatur Docker container, dan melakukan konfigurasi service yang dibutuhkan.</p>
+
+        <div class="note">
+            <strong>Catatan Tambahan:</strong> Karena Nanoclaw didesain "AI-native", jika ada kendala, Anda dapat meminta Claude Code secara langsung untuk membantu mengubah model. Misalnya Anda bisa mengetikkan: <em>"Modify the code to make sure the agent uses the model qwen/qwen3.6-plus:free via Anthropic SDK from OpenRouter"</em> langsung di dalam prompt.
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>Selesai!</h2>
+        <p>Selamat! Setelah proses <code>/setup</code> selesai, Nanoclaw Anda siap digunakan dengan model dari OpenRouter. Anda bisa mulai menyapa agen Anda atau menambahkan saluran komunikasi lain sesuai petunjuk di dokumentasi mereka.</p>
+    </div>
+
+</body>
+</html>
